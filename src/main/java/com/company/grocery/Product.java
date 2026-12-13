@@ -1,5 +1,7 @@
 package com.company.grocery;
 
+import java.util.Objects;
+
 public class Product {
     private String name;
     private String category;
@@ -43,6 +45,18 @@ public class Product {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Product product = (Product) o;
+        return Double.compare(price, product.price) == 0 && quantity == product.quantity && Objects.equals(name, product.name) && Objects.equals(category, product.category);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, category, price, quantity);
     }
 
     @Override
